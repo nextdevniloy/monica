@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "dev": "yarn development",
+    "dev": "node init && yarn development",
     "development": "mix",
     "predevelopment": "php artisan lang:generate -vvv",
     "watch": "mix watch",

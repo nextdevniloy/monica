@@ -102,7 +102,7 @@ class Contact extends Model
      *
      * @var array<string>
      */
-    protected $fillable = [
+   protected $fillable = [
         'uuid',
         'first_name',
         'middle_name',
@@ -125,6 +125,8 @@ class Contact extends Model
         'vcard',
         'avatar_gravatar_url',
         'avatar_source',
+        'is_favorite',
+        'personal_note',
     ];
 
     /**
@@ -150,12 +152,13 @@ class Contact extends Model
      *
      * @var array
      */
-    protected $casts = [
+   protected $casts = [
         'is_partial' => 'boolean',
         'is_dead' => 'boolean',
         'has_avatar' => 'boolean',
         'is_starred' => 'boolean',
         'is_active' => 'boolean',
+        'is_favorite' => 'boolean',
         'stay_in_touch_frequency' => 'integer',
     ];
 

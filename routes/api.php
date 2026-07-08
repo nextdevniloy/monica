@@ -17,6 +17,14 @@ Route::group(['middleware' => ['auth:api']], function () {
         Route::get('/me/compliance/{id}', 'Account\\ApiUserController@get');
         Route::post('/me/compliance', 'Account\\ApiUserController@set');
 
+        // Contact favorites & personal note (must be registered before the apiResource route below)
+        Route::get('/contacts/favorites', 'ApiContactController@favorites');
+        Route::get('/contacts/stats', 'ApiContactController@stats');
+        Route::post('/contacts/{contact}/favorite', 'ApiContactController@markFavorite');
+        Route::delete('/contacts/{contact}/favorite', 'ApiContactController@unmarkFavorite');
+        Route::patch('/contacts/{contact}/favorite', 'ApiContactController@toggleFavorite');
+        Route::put('/contacts/{contact}/note', 'ApiContactController@updateNote');
+
         // Contacts
         Route::apiResource('contacts', 'ApiContactController')
             ->names(['index' => 'contacts', 'show' => 'contact']);

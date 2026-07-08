@@ -30,6 +30,8 @@ trait ContactBase
             'is_starred' => (bool) $this->is_starred,
             'is_partial' => (bool) $this->is_partial,
             'is_active' => (bool) $this->is_active,
+            'is_favorite' => (bool) $this->is_favorite,
+            'personal_note' => $this->personal_note,
             'is_dead' => (bool) $this->is_dead,
             'is_me' => $this->isMe(),
             'last_called' => $this->when(! $this->is_partial, $this->last_talked_to),
